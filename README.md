@@ -1,27 +1,23 @@
-# Vela WG · Windows x64
+# Vela WG 1.1.0 · Windows x64
 
-## [⬇ Scarica Vela WG per Windows x64](https://github.com/daviidevvvv/vela-wg-updates/releases/download/standalone-14/Vela-WG-Setup-x64.exe)
+## [Scarica Vela WG 1.1.0 per Windows x64](https://github.com/daviidevvvv/vela-wg-updates/releases/download/standalone-16/Vela-WG-Setup-x64.exe)
 
-**Un solo file per installare o aggiornare.** Scarica `Vela-WG-Setup-x64.exe` (26 MB). Include il motore VPN. Non occorre scegliere una variante.
+**Novità** · In **Impostazioni → Avvio con Windows** scegli se avviare Vela accanto all’orologio quando accedi. La funzione è disattivata finché non la abiliti. La VPN non si connette da sola.
 
-1. Se usi già Vela WG, disconnetti la VPN ed esci dall’icona accanto all’orologio.
-2. Apri il setup e conferma la richiesta di Windows.
-3. Al termine cerca **Vela WG** nel menu Start.
+**Se hai già Vela WG** disconnetti la VPN quando puoi e scegli **Impostazioni → Controlla adesso**. Le versioni precedenti mostrano “Build 16” per questo aggiornamento. Premi **Installa e chiudi Vela**, conferma la richiesta di Windows e riapri Vela WG. In Impostazioni vedrai **1.1.0**.
 
-Su un PC nuovo installa la 14. Sulla 13 conserva profili e motore. Se hai già la 14, usa **Impostazioni → Controlla adesso**. Il setup non converte le versioni portatili o i vecchi Pilot.
+**Per la prima installazione o l’aggiornamento manuale** usa solo il link in alto. Se Vela è già aperta, disconnetti la VPN ed esci anche dalla tray prima di avviare il setup. Supporta le build standalone 13, 14 e 15. Chi ha aggiornato da Pilot12 alla 13 deve usare il setup manuale.
 
 <details>
-<summary>Verifica del download e dettagli tecnici</summary>
+<summary>Verifica del pacchetto</summary>
 
-Il nome esatto è `Vela-WG-Setup-x64.exe`. Il file VelaVPN-Setup-x64.exe appartiene a un altro progetto. Gli altri eseguibili nella release servono all’aggiornamento interno.
+Il setup include il motore VPN. Gli altri nomi degli eseguibili sono riservati al client di aggiornamento e contengono lo stesso file. I manifest sono firmati con Ed25519. Windows può mostrare “Autore sconosciuto” perché l’eseguibile non ha una firma Authenticode.
 
-SHA-256 del setup
+SHA-256 di Vela-WG-Setup-x64.exe
 
-`6bfbe42d6da604676a2b08c4790b6d20b2ae17eb0bf443e673c5a2327c75f8ba`
+`0eebba2c617a330999d5e108529661ef2d8b58e881ece3b449e4ac00ebb35224`
 
-La firma Ed25519 separata di `Setup-14.json` copre il prefisso ASCII `VelaWG/offline-setup/v1`, un byte nullo e i byte del manifest. Chiave pubblica Ed25519 in esadecimale `edadee8a26212ec39f031b65c9fb4a5dc212201086eb038563cf16cc243bfa22`. Windows può mostrare autore sconosciuto perché manca la firma Authenticode. SHA256SUMS.txt riguarda i pacchetti di aggiornamento originali.
-
-Verificati il riconoscimento delle versioni e il rifiuto dei file alterati. Il setup unificato deve ancora completare una prima installazione e un aggiornamento su PC reali.
+Verificati riconoscimento delle installazioni e rifiuto dei file alterati. L’installazione con privilegi amministrativi e l’avvio al successivo accesso non sono stati provati per questa versione.
 </details>
 
 [Storico delle versioni](https://github.com/daviidevvvv/vela-wg-updates/releases) · Il vecchio channel.json riguarda la versione portatile. Progetto indipendente da NordVPN e WireGuard. Le licenze dei componenti accompagnano le release.
