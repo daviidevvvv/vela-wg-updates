@@ -1,48 +1,27 @@
 # Vela WG · Windows x64
 
-Canale ufficiale degli aggiornamenti di **Vela WG** di **daviidevvvv** per profili NordVPN con WireGuard integrato.
+## [⬇ Scarica Vela WG per Windows x64](https://github.com/daviidevvvv/vela-wg-updates/releases/download/standalone-14/Vela-WG-Setup-x64.exe)
 
-[Apri l’ultima release e scegli il download corretto](https://github.com/daviidevvvv/vela-wg-updates/releases/latest)
+**Un solo file per installare o aggiornare.** Scarica `Vela-WG-Setup-x64.exe` (26 MB). Include il motore VPN. Non occorre scegliere una variante.
 
-## Vela WG per Windows 64 bit · Aggiornamento dalla build 13 alla 14
+1. Se usi già Vela WG, disconnetti la VPN ed esci dall’icona accanto all’orologio.
+2. Apri il setup e conferma la richiesta di Windows.
+3. Al termine cerca **Vela WG** nel menu Start.
 
-**Hai già Vela WG?** Apri **Impostazioni** e leggi il numero in fondo alla finestra. «Candidata 14» indica che questa versione è già installata.
-
-| Cosa trovi sul PC | Cosa fare |
-| --- | --- |
-| Build 13 installata da zero | [Scarica l’aggiornamento per la 13 installata da zero](https://github.com/daviidevvvv/vela-wg-updates/releases/download/standalone-14/vela-upgrade-x64-a4db69d3145c7fe0f9a7c67d122c390ffc2815d4e66ad1632b89e1fc094aed16.exe) |
-| Build 13 aggiornata da Pilot12 | Disconnetti la VPN e scegli **Impostazioni → Controlla adesso**. [Download manuale per la 13 da Pilot12](https://github.com/daviidevvvv/vela-wg-updates/releases/download/standalone-14/vela-upgrade-x64.exe) |
-| Build 14 o successiva | Usa **Impostazioni → Controlla adesso**. Vela sceglie la variante compatibile. |
-| Nessuna installazione o versione portatile | Questa release aggiorna solo la build 13 standalone. Non contiene un installer completo. |
-
-**Per aggiornare manualmente** disconnetti la VPN, scegli **Esci da Vela** dall’icona accanto all’orologio e avvia solo il file indicato per il tuo PC. Conferma la richiesta di Windows. Riapri Vela e verifica che in Impostazioni compaia 14.
-
-**VelaVPN-Setup-x64.exe non è un file di questo progetto.** Il canale ufficiale è [daviidevvvv/vela-wg-updates](https://github.com/daviidevvvv/vela-wg-updates). Non serve scaricare file JSON o cercare chiavi di firma.
+Su un PC nuovo installa la 14. Sulla 13 conserva profili e motore. Se hai già la 14, usa **Impostazioni → Controlla adesso**. Il setup non converte le versioni portatili o i vecchi Pilot.
 
 <details>
-<summary>Non ricordi come hai installato la 13? Verifica la versione con PowerShell</summary>
+<summary>Verifica del download e dettagli tecnici</summary>
 
-Apri PowerShell e incolla questo comando di sola lettura.
+Il nome esatto è `Vela-WG-Setup-x64.exe`. Il file VelaVPN-Setup-x64.exe appartiene a un altro progetto. Gli altri eseguibili nella release servono all’aggiornamento interno.
 
-```powershell
-switch ((Get-FileHash "$env:ProgramFiles\VelaVPN\App\vela-wg.exe").Hash) {
-  'd4c59dbad7c2fd34c05d465bd78fedf444d94e034cc36c0e4fb91653bff7a853' { 'Build 13 installata da zero' }
-  'ce77a252fd4bab42a5fb643d7c70b1066f5fb210a239f34ca5ca0d5fa12866e4' { 'Build 13 aggiornata da Pilot12' }
-  default { 'Non corrisponde alla build 13. Non eseguire questi pacchetti.' }
-}
-```
+SHA-256 del setup
 
+`6bfbe42d6da604676a2b08c4790b6d20b2ae17eb0bf443e673c5a2327c75f8ba`
+
+La firma Ed25519 separata di `Setup-14.json` copre il prefisso ASCII `VelaWG/offline-setup/v1`, un byte nullo e i byte del manifest. Chiave pubblica Ed25519 in esadecimale `edadee8a26212ec39f031b65c9fb4a5dc212201086eb038563cf16cc243bfa22`. Windows può mostrare autore sconosciuto perché manca la firma Authenticode. SHA256SUMS.txt riguarda i pacchetti di aggiornamento originali.
+
+Verificati il riconoscimento delle versioni e il rifiuto dei file alterati. Il setup unificato deve ancora completare una prima installazione e un aggiornamento su PC reali.
 </details>
 
-<details>
-<summary>Firma e verifiche</summary>
-
-Vela verifica i manifest Ed25519. Gli eseguibili non hanno una firma Windows Authenticode. Per il download manuale confronta il codice SHA-256 con [SHA256SUMS.txt](https://github.com/daviidevvvv/vela-wg-updates/releases/download/standalone-14/SHA256SUMS.txt). La build 14 aggiorna app e tray e mantiene il motore esistente. Il passaggio completo su un PC reale non è stato verificato.
-
-</details>
-
-## Versione portatile precedente
-
-Il vecchio ZIP e `channel.json` riguardano solo la versione portatile con WireGuard esterno. Non usarli per aggiornare Vela WG standalone. Questo repository distribuisce i pacchetti e le informazioni di aggiornamento. Il codice applicativo è mantenuto separatamente.
-
-Progetto indipendente da NordVPN e WireGuard. Le licenze dei componenti di terze parti accompagnano le release.
+[Storico delle versioni](https://github.com/daviidevvvv/vela-wg-updates/releases) · Il vecchio channel.json riguarda la versione portatile. Progetto indipendente da NordVPN e WireGuard. Le licenze dei componenti accompagnano le release.
